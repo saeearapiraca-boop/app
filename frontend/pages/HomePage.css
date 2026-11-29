@@ -5,7 +5,6 @@
 }
 
 /* Header */
-
 .home-header {
   display: flex;
   justify-content: space-between;
@@ -35,7 +34,6 @@
 }
 
 /* Busca */
-
 .search-box {
   display: flex;
   align-items: center;
@@ -57,36 +55,30 @@
   border: none;
   background: #16a34a;
   color: white;
-
   width: 30px;
   height: 30px;
-
   border-radius: 50%;
-
   cursor: pointer;
 }
 
 /* Mapa */
-
 .map {
   width: 100%;
   height: 200px;
   border-radius: 20px;
 }
 
-/* Posicionamento relativo para o botão flutuar dentro da seção */
 .map-section {
   position: relative;
   width: 100%;
   margin-bottom: 20px;
 }
 
-/* Botão flutuante de expandir */
 .btn-expand-map {
   position: absolute;
   top: 12px;
   right: 12px;
-  z-index: 1000; /* Fica acima dos tiles e controles do Leaflet */
+  z-index: 1000;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -110,25 +102,7 @@
   transform: scale(0.95);
 }
 
-.map-placeholder {
-  width: 100%;
-  height: 100px;
-
-  background: #d1d5db;
-
-  border-radius: 18px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: #555;
-  font-size: 18px;
-  font-weight: bold;
-}
-
 /* Sections */
-
 .section-header {
   display: flex;
   justify-content: space-between;
@@ -147,58 +121,112 @@
   cursor: pointer;
 }
 
-/* Card Problema */
+/* Carrossel de Problemas em Destaque */
+.carrossel-wrapper {
+  position: relative;
+  width: 100%;
+  margin-bottom: 16px;
+}
 
+.carrossel-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.carrossel-track::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.carrossel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: start;
+  box-sizing: border-box;
+}
+
+/* Card Problema */
 .problem-card {
   background: #e4e3e3;
   border-radius: 18px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-.problem-image { 
-  height: 120px;
-  background-image: url("/bairro-primavera.webp");
+.problem-image {
+  position: relative;
+  height: 130px;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
+.bairro-tag {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .problem-content {
   padding: 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .problem-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 6px;
 }
 
 .problem-header h3 {
-  font-size: 22px;
-  color: #515151;
+  margin: 0;
+  font-size: 20px;
+  color: #374151;
 }
 
-.problem-header span {
+.status-badge {
   font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.pendente {
   color: #a43d3d;
 }
 
-.problem-top h4 {
-  color: #16a34a;
-  font-size: 18px;
+.status-badge.analise {
+  color: #2563eb;
 }
 
 .descricao {
   font-size: 13px;
   color: #374151;
-  margin-bottom: 14px;
-  line-height: 1.4;
+  margin: 0 0 14px 0;
+  line-height: 1.45;
   text-align: justify;
+  flex: 1;
 }
 
 .stats i {
-  color: #00b41e; 
-  font-size: 14px;  
+  color: #00b41e;
+  font-size: 14px;
 }
 
 .problem-footer {
@@ -217,32 +245,83 @@
 .stats {
   display: flex;
   align-items: center;
-  gap: 8px; 
+  gap: 8px;
 }
 
 .problem-footer button {
   font-size: 12px;
+  font-weight: 600;
   border: none;
   background: #16a34a;
   color: white;
-
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
-  padding: 5px 10px;
+  padding: 6px 14px;
+  transition: background 0.15s ease;
 }
 
-.explorar-btn {
-  margin-left: auto;
+.problem-footer button:hover {
+  background: #15803d;
+}
+
+/* Controles do Carrossel (bolinhas + setas) */
+.carrossel-controles {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding: 0 4px;
+}
+
+.carrossel-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.carrossel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
   border: none;
-  background: #16a34a;
-  color: white;
-  padding: 7px 16px;
-  border-radius: 20px;
+  background: #cbd5e1;
+  padding: 0;
   cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.carrossel-dot.ativo {
+  width: 22px;
+  background: #16a34a;
+}
+
+.carrossel-setas {
+  display: flex;
+  gap: 6px;
+}
+
+.carrossel-setas button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #374151;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.carrossel-setas button:hover {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
 }
 
 /* Card Educativo */
-
 .education-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -254,13 +333,11 @@
   background: #d9d9d9;
   border-radius: 20px;
   overflow: hidden;
-
   min-height: 200px;
   display: flex;
   flex-direction: column;
 }
 
-/* imagens */
 .education-image {
   height: 70px;
   background-image: url("/descarteLixo.jpg");
@@ -277,9 +354,8 @@
   background-repeat: no-repeat;
 }
 
-/* conteúdo */
 .education-content {
-  padding: 20px 15px; 
+  padding: 20px 15px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -289,22 +365,59 @@
   font-size: 14px;
   text-align: left;
   color: #222;
-  margin: 0; 
-  font-weight: 700; 
+  margin: 0;
+  font-weight: 700;
 }
 
 .education-content p {
   font-size: 13px;
   color: #777;
-  margin: 0; 
-  line-height: 1.4; 
+  margin: 0;
+  line-height: 1.4;
 }
 
-/* ler mais */
 .education-content span {
   font-size: 14px;
-  color: #12a639; 
+  color: #12a639;
   font-weight: 600;
   cursor: pointer;
-  margin-top: 4px; 
+  margin-top: 4px;
+}
+
+/* Ajustes para Desktop */
+@media (min-width: 768px) {
+  /* Centraliza o conteúdo principal para não esticar demais em monitores grandes */
+  .home-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 32px;
+  }
+
+  .map {
+    height: 280px;
+  }
+
+  /* Transforma o card de destaque em horizontal no PC (foto maior à esquerda) */
+  .problem-card {
+    flex-direction: row;
+    min-height: 230px;
+  }
+
+  .problem-image {
+    width: 45%;
+    height: auto;
+    min-height: 230px;
+    flex-shrink: 0;
+  }
+
+  .problem-content {
+    padding: 20px 24px;
+    justify-content: space-between;
+  }
+
+  /* Aumenta a foto dos cards educativos no PC */
+  .education-image,
+  .education-image2 {
+    height: 150px;
+  }
 }
