@@ -62,12 +62,16 @@ app = FastAPI(
 # CORS - Permitir requisições do frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "https://saeearapiraca.vercel.app",
+    ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 # Configuração de Arquivos Estáticos (Uploads de imagens/vídeos)
 # Path(__file__).resolve().parent é 'backend/app', e .parent é 'backend'
 BASE_BACKEND_DIR = Path(__file__).resolve().parent.parent
