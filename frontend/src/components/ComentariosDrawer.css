@@ -1,101 +1,305 @@
+/* Overlay suave */
 .drawer-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
   z-index: 10000;
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 16px;
+  align-items: flex-end; /* Bottom sheet no celular */
+  animation: fadeOverlay 0.18s ease-out;
 }
 
+@keyframes fadeOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUpSheet {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Container Mobile (Bottom Sheet) */
 .drawer-content {
-  background: #fff;
+  background: #ffffff;
   width: 100%;
-  max-width: 550px;
-  max-height: 80vh;
-  border-radius: 20px;
+  max-height: 82vh;
+  border-radius: 24px 24px 0 0;
   display: flex;
   flex-direction: column;
-  padding: 16px;
-  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  padding: 12px 18px max(16px, env(safe-area-inset-bottom)) 18px;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.14);
+  animation: slideUpSheet 0.22s ease-out;
+  box-sizing: border-box;
+  text-align: left;
 }
 
+.drawer-drag-handle {
+  width: 38px;
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 99px;
+  margin: 0 auto 12px auto;
+}
+
+/* Container Desktop */
+@media (min-width: 768px) {
+  .drawer-overlay {
+    align-items: center;
+    padding: 24px;
+  }
+
+  .drawer-content {
+    max-width: 500px;
+    max-height: 76vh;
+    border-radius: 22px;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
+  }
+
+  .drawer-drag-handle {
+    display: none;
+  }
+}
+
+/* Cabeçalho */
 .drawer-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.drawer-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.drawer-count-badge {
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
 }
 
 .close-btn {
-  background: transparent;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f1f5f9;
   border: none;
-  font-size: 1.2rem;
+  color: #475569;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  transition: background 0.15s ease;
 }
 
+.close-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* Lista de Comentários */
 .drawer-list {
   flex: 1;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px 0;
+  gap: 14px;
+  padding: 16px 2px;
 }
 
 .comentario-item {
-  background: #f3f4f6;
-  padding: 10px;
-  border-radius: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+}
+
+.comentario-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #3461A4;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.comentario-bubble {
+  flex: 1;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  padding: 10px 14px;
+  border-radius: 4px 16px 16px 16px;
+  min-width: 0;
+}
+
+.comentario-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.comentario-autor {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.comentario-data {
+  font-size: 11px;
+  color: #94a3b8;
+  white-space: nowrap;
 }
 
 .comentario-texto {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 13.5px;
+  color: #334155;
+  line-height: 1.45;
+  word-break: break-word;
+  text-align: left;
 }
 
-.comentario-data {
-  font-size: 0.65rem;
-  color: #888;
+/* Estado Vazio e Loading */
+.comentarios-empty {
+  text-align: center;
+  padding: 36px 20px;
+  color: #64748b;
 }
 
+.comentarios-empty-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px auto;
+}
+
+.comentarios-empty strong {
+  display: block;
+  font-size: 14px;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+
+.comentarios-empty p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.comentarios-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid #e2e8f0;
+  border-top-color: #16a34a;
+  border-radius: 50%;
+  animation: spinComentario 0.7s linear infinite;
+  margin: 0 auto 10px auto;
+}
+
+@keyframes spinComentario {
+  to { transform: rotate(360deg); }
+}
+
+/* Formulário de Envio */
 .drawer-form {
   display: flex;
+  align-items: center;
   gap: 8px;
-  padding-top: 8px;
-  border-top: 1px solid #eee;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
 }
 
 .drawer-form input {
   flex: 1;
-  padding: 10px 14px;
-  border-radius: 20px;
-  border: 1px solid #ccc;
+  padding: 11px 16px;
+  border-radius: 99px;
+  border: 1.5px solid #e2e8f0;
+  background-color: #f8fafc !important;
+  color: #1e293b !important;
+  font-size: 14px;
   outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.drawer-form input::placeholder {
+  color: #94a3b8;
+}
+
+.drawer-form input:focus {
+  border-color: #16a34a;
+  background-color: #ffffff !important;
 }
 
 .drawer-form input:disabled {
-  background: #f3f4f6;
+  background-color: #f1f5f9 !important;
   cursor: not-allowed;
 }
 
 .drawer-form button {
-  background: #10b981;
-  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #ffffff;
   border: none;
-  padding: 0 16px;
-  border-radius: 20px;
-  font-weight: bold;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.drawer-form button:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.drawer-form button:active:not(:disabled) {
+  transform: scale(0.95);
 }
 
 .drawer-form button:disabled {
-  background: #9ca3af;
+  background: #cbd5e1;
   cursor: not-allowed;
 }
 
 .erro-msg {
+  font-size: 12px;
   color: #dc2626;
+  text-align: center;
+  margin: 6px 0 0 0;
 }
